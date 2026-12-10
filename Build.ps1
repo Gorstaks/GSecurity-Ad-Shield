@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "1.6.0",
+    [string]$Version = "1.7.0",
     [string]$RepoOwner = "CroatiaSecurity",
     [string]$RepoName = "GSecurity-Ad-Shield",
     [string]$KeyPath = ".\keys\gsecurity-ad-shield.pem",
@@ -55,7 +55,7 @@ if (Test-Path $tmpPackageDir) {
 }
 New-Item -ItemType Directory -Path $tmpPackageDir | Out-Null
 
-$include = @("manifest.json", "background.js", "content.js", "content-sites.js", "content-generic.js", "content-cosmetic.js", "main-world.js", "rules.json", "icons")
+$include = @("manifest.json", "background.js", "content.js", "content-sites.js", "content-generic.js", "content-cosmetic.js", "main-world.js", "guard-main.js", "rules.json", "threats.json", "adlist.json", "icons")
 foreach ($entry in $include) {
     $source = Join-Path $projectRoot $entry
     if (Test-Path $source) {

@@ -1,0 +1,16 @@
+Windows Registry Editor Version 5.00
+
+; OPTIONAL. Disables the JavaScript JIT compiler in Chrome, Brave and Edge.
+; This removes most JS-engine exploit chains. Heavy web apps and games may run slower.
+; DefaultJavaScriptJitSetting: 1 = allow, 2 = block
+; To undo, delete the DefaultJavaScriptJitSetting values (or set them to 1) and restart the browser.
+[HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome]
+"DefaultJavaScriptJitSetting"=dword:00000002
+
+[HKEY_LOCAL_MACHINE\Software\Policies\BraveSoftware\Brave]
+"DefaultJavaScriptJitSetting"=dword:00000002
+
+[HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge]
+"DefaultJavaScriptJitSetting"=dword:00000002
+; Edge Enhanced Security Mode: 0 = off, 1 = balanced, 2 = strict
+"EnhanceSecurityMode"=dword:00000001

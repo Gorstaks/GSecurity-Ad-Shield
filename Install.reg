@@ -1,10 +1,32 @@
 Windows Registry Editor Version 5.00
 
+; Force-install GSecurity Ad Shield
 [HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome\ExtensionInstallForcelist]
 "1"="hhpmmmfnjckeffhaafpjmioogcbclbof;https://clients2.google.com/service/update2/crx"
-
 [HKEY_LOCAL_MACHINE\Software\Policies\BraveSoftware\Brave\ExtensionInstallForcelist]
 "1"="hhpmmmfnjckeffhaafpjmioogcbclbof;https://clients2.google.com/service/update2/crx"
-
 [HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge\ExtensionInstallForcelist]
 "1"="hhpmmmfnjckeffhaafpjmioogcbclbof;https://clients2.google.com/service/update2/crx"
+
+; Low-risk browser hardening (no user input required)
+;   SafeBrowsingProtectionLevel 2 = enhanced protection
+;   DefaultNotificationsSetting 2 = never allow site notifications (notification spam)
+;   BlockExternalExtensions     1 = block extensions sideloaded by other programs
+;   WebRtcIPHandlingPolicy        = do not leak local IPs through WebRTC
+[HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome]
+"SafeBrowsingProtectionLevel"=dword:00000002
+"DefaultNotificationsSetting"=dword:00000002
+"BlockExternalExtensions"=dword:00000001
+"WebRtcIPHandlingPolicy"="default_public_interface_only"
+
+[HKEY_LOCAL_MACHINE\Software\Policies\BraveSoftware\Brave]
+"SafeBrowsingProtectionLevel"=dword:00000002
+"DefaultNotificationsSetting"=dword:00000002
+"BlockExternalExtensions"=dword:00000001
+"WebRtcIPHandlingPolicy"="default_public_interface_only"
+
+[HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge]
+"SafeBrowsingProtectionLevel"=dword:00000002
+"DefaultNotificationsSetting"=dword:00000002
+"BlockExternalExtensions"=dword:00000001
+"WebRtcIPHandlingPolicy"="default_public_interface_only"

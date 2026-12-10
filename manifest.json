@@ -4,7 +4,7 @@
     "manifest_version":  3,
     "name":  "GSecurity Ad Shield",
     "version": "1.7.0",
-    "description":  "Block ads, trackers, crypto miners, and ClickFix clipboard attacks. Protects YouTube embeds on forums; keeps normal video playback working.",
+    "description":  "Blocks ads, trackers, malware, phishing, crypto miners and ClickFix clipboard attacks. Keeps YouTube embeds and playback working.",
     "minimum_chrome_version":  "114",
     "permissions":  [
                         "declarativeNetRequest",

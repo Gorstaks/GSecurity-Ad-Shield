@@ -1,4 +1,4 @@
-# GSecurity Ad Shield
+﻿# GSecurity Ad Shield
 
 A Chrome (Manifest V3) extension that blocks ads, trackers, and adult ad networks using `declarativeNetRequest`, with targeted fixes so YouTube embeds on forums keep working and normal video playback isn't broken.
 
@@ -37,7 +37,7 @@ Use `Install.reg` to force-install the extension via policy on Chrome, Brave, an
 ### Load unpacked (development)
 1. Clone the repository:
    ```bash
-   git clone https://github.com/CroatiaSecurity/GSecurity-Ad-Shield.git
+   git clone https://github.com/Gorstaks/GSecurity-Ad-Shield.git
    ```
 2. Open `chrome://extensions/`
 3. Enable **Developer mode**
@@ -53,19 +53,26 @@ Use `Install.reg` to force-install the extension via policy on Chrome, Brave, an
 Artifacts are written to `dist/` and copied to `releases/<version>/`.
 
 ## Project layout
-- `manifest.json` — MV3 manifest
-- `rules.json` — declarativeNetRequest blocking rules
+- `manifest.json` â€” MV3 manifest
+- `rules.json` â€” declarativeNetRequest blocking rules
 - `threats.json` - malware/phishing host ruleset
 - `adlist.json` - extended ad/tracker ruleset (from `..\Pihole\Domains-Full.txt`)
-- `background.js` — service worker
-- `content-cosmetic.js` — global cosmetic filtering
-- `content.js` — YouTube handling
-- `content-sites.js` — per-site tuning
-- `content-generic.js` — fallback for all other sites
-- `main-world.js` — main-world injected helper
+- `background.js` â€” service worker
+- `content-cosmetic.js` â€” global cosmetic filtering
+- `content.js` â€” YouTube handling
+- `content-sites.js` â€” per-site tuning
+- `content-generic.js` â€” fallback for all other sites
+- `main-world.js` â€” main-world injected helper
 - `guard-main.js` - main-world guard (ClickFix clipboard, miners, popups)
 - `Hardening-Strict.reg` - optional JIT-off policy
-- `icons/` — extension icons
+- `icons/` â€” extension icons
 
 ## Legal
 THIS SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. USE AT YOUR OWN RISK.
+
+## Release and build dependencies
+
+- **Dependencies:** PowerShell on Windows and the Chrome extension source files in this repository. No compiler, package manager, or API key is required for the release ZIP.
+- **Version:** update the `version` field in `manifest.json`.
+- **Build:** run `./Build.ps1 -SkipCrx` from PowerShell at the repository root to produce the distributable ZIP under `dist`.
+- **Publish manually:** authenticate `gh` with `gh auth login`, then run `gh release create v<VERSION> <path-to-release.zip> --title "GSecurity Ad Shield <VERSION>" --generate-notes`; alternatively create the tag/release in GitHub and upload the ZIP. Pushing code does not build or publish a release. Chrome Web Store publishing is separate and requires store credentials.

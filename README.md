@@ -47,7 +47,7 @@ Use `Install.reg` to force-install the extension via policy on Chrome, Brave, an
 `Build.ps1` bumps the version in `manifest.json`, assembles the package, and (if a Chromium browser is available) produces a signed `.crx`:
 
 ```powershell
-.\Build.ps1 -Version 1.7.0
+.\Build.ps1 -Version 1.8.0
 ```
 
 Artifacts are written to `dist/` and copied to `releases/<version>/`.

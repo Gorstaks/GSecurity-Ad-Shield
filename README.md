@@ -11,6 +11,7 @@ A Chrome (Manifest V3) extension that blocks ads, trackers, and adult ad network
 - **ClickFix / fake-CAPTCHA protection** (`guard-main.js`): refuses programmatic clipboard writes containing command payloads (`mshta`, `powershell -enc`, hidden-window PowerShell, `certutil -urlcache`, download-and-execute one-liners and similar). Download-and-execute one-liners stay allowed on well-known developer sites such as GitHub and Microsoft Learn.
 - **Crypto-miner protection**: blocks known miner and pool hosts (DNR), stratum WebSocket traffic, and WebAssembly modules carrying mining signatures
 - **Local-network probing block**: public sites cannot request `localhost`/loopback services (a small allowlist of common local-agent sites is excluded). LAN ranges are untouched.
+- **Third-party script allowlist** (`allowlist.js`): a third-party script is blocked unless its host is on the allowlist (public library CDNs, captcha, payments, sign-in, video, maps, and asset hosts of large sites). Scripts from the page's own site are never blocked. Ad, analytics and tag-manager hosts are deliberately not on the list. Set `SCRIPT_ALLOWLIST_ENABLED = false` to turn the policy off, or add hosts to `SCRIPT_ALLOWLIST` if a site breaks.
 - **Throwaway-TLD policy**: third-party scripts and frames from abused TLDs (`.top`, `.click`, `.zip`, ...) are blocked
 - Blocks `window.open()` calls made without a user gesture
 - **Malware and phishing hosts** (`threats.json`): built from malware-filter's urlhaus-filter and phishing-filter host lists (gitlab.com/malware-filter). Blocked in every context, including direct navigation.
@@ -47,7 +48,7 @@ Use `Install.reg` to force-install the extension via policy on Chrome, Brave, an
 `Build.ps1` bumps the version in `manifest.json`, assembles the package, and (if a Chromium browser is available) produces a signed `.crx`:
 
 ```powershell
-.\Build.ps1 -Version 1.8.0
+.\Build.ps1 -Version 1.9.0
 ```
 
 Artifacts are written to `dist/` and copied to `releases/<version>/`.
@@ -58,6 +59,7 @@ Artifacts are written to `dist/` and copied to `releases/<version>/`.
 - `threats.json` - malware/phishing host ruleset
 - `adlist.json` - extended ad/tracker ruleset (from `..\Pihole\Domains-Full.txt`)
 - `background.js` â€” service worker
+- `allowlist.js` - third-party script allowlist (loaded by `background.js`)
 - `content-cosmetic.js` â€” global cosmetic filtering
 - `content.js` â€” YouTube handling
 - `content-sites.js` â€” per-site tuning

@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "1.9.0",
+    [string]$Version = "2.0.0",
     [string]$RepoOwner = "CroatiaSecurity",
     [string]$RepoName = "GSecurity-Ad-Shield",
     [string]$KeyPath = ".\keys\gsecurity-ad-shield.pem",
